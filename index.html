@@ -176,7 +176,7 @@
     <div class="ddt-grid">
 
         <!-- Rain Shadow -->
-        <a class="ddt-card" href="/north-cascades-mountain-bike-tour" style="--tour-color: rgb(165, 30, 40);">
+        <a class="ddt-card" target="_top" href="https://www.digdeeptours.com/north-cascades-mountain-bike-tour" style="--tour-color: rgb(165, 30, 40);">
             <img class="ddt-card-photo" src="https://images.squarespace-cdn.com/content/v1/62055f31b23fd0468e8838e1/3017e476-acc1-4085-ac36-34df4edb5733/DSC01872.jpg" alt="Rain Shadow" style="object-position: center 60%;">
             <div class="ddt-card-body">
                 <div class="ddt-card-name">Rain Shadow</div>
@@ -194,7 +194,7 @@
         </a>
 
         <!-- Kettle Crest -->
-        <a class="ddt-card" href="/kettle-crest-mtb-adventure-wa-state" style="--tour-color: rgb(88, 55, 140);">
+        <a class="ddt-card" target="_top" href="https://www.digdeeptours.com/kettle-crest-mtb-adventure-wa-state" style="--tour-color: rgb(88, 55, 140);">
             <img class="ddt-card-photo" src="https://images.squarespace-cdn.com/content/v1/62055f31b23fd0468e8838e1/bdbb9004-30d5-4bdd-8ec6-f2f891bea639/Vivika-Stamolis_Taylor-Ridge-Kettle-Crest-25-106.jpg" alt="Kettle Crest">
             <div class="ddt-card-body">
                 <div class="ddt-card-name">Kettle Crest</div>
@@ -212,7 +212,7 @@
         </a>
 
         <!-- Best of Bellingham -->
-        <a class="ddt-card" href="/best-bellingham-mtb-trails-guided-tour" style="--tour-color: rgb(34, 100, 34);">
+        <a class="ddt-card" target="_top" href="https://www.digdeeptours.com/best-bellingham-mtb-trails-guided-tour" style="--tour-color: rgb(34, 100, 34);">
             <img class="ddt-card-photo" src="https://images.squarespace-cdn.com/content/v1/62055f31b23fd0468e8838e1/429bba3c-931f-49cd-bfa1-1012446c9902/DSC05411.jpg" alt="Best of Bellingham" style="object-position: center 10%;">
             <div class="ddt-card-body">
                 <div class="ddt-card-name">Best of Bellingham</div>
@@ -235,10 +235,14 @@
 
 <script>
 (function() {
+    var ALLOWED = /^https:\/\/(www\.)?digdeeptours\.com$|^https:\/\/[a-z0-9-]+\.squarespace\.com$/;
+    var parentOrigin = null;
+    try { parentOrigin = (location.ancestorOrigins && location.ancestorOrigins[0]) || new URL(document.referrer).origin; } catch (e) {}
+    var target = parentOrigin && ALLOWED.test(parentOrigin) ? parentOrigin : '*';
     // Height notification for iframe embed
     function notifyHeight() {
         var h = document.body.scrollHeight + 32;
-        window.parent.postMessage({ ddt_height: h }, '*');
+        if (window !== window.parent) window.parent.postMessage({ ddt_height: h }, target);
     }
     notifyHeight();
     window.addEventListener('resize', notifyHeight);
